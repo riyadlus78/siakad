@@ -76,6 +76,12 @@
         <a href="<?= site_url('dosen') ?>">Dosen</a>
         <a href="<?= site_url('mata-kuliah') ?>">Mata Kuliah</a>
         <a href="<?= site_url('tentang') ?>">Tentang</a>
+
+        <?php if (session()->get('logged_in')): ?>
+            <a href="<?= site_url('logout') ?>">Logout</a>
+        <?php else: ?>
+            <a href="<?= site_url('login') ?>">Login</a>
+        <?php endif; ?>
     </nav>
 
     <main>

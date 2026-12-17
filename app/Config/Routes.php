@@ -9,40 +9,37 @@ $routes->get('/', 'Home::index');
 
 $routes->get('/beranda', 'Home::index');
 
-$routes->get('/mahasiswa', 'Mahasiswa::index');
-
-$routes->get('/mahasiswa/create', 'Mahasiswa::create');
-
-$routes->post('/mahasiswa/store', 'Mahasiswa::store');
-
-$routes->get('/mahasiswa/edit/(:num)', 'Mahasiswa::edit/$1');
-
-$routes->post('/mahasiswa/update/(:num)', 'Mahasiswa::update/$1');
-
-$routes->post('/mahasiswa/delete/(:num)', 'Mahasiswa::delete/$1');
-
-$routes->get('/dosen', 'Dosen::index');
-
-$routes->get('/dosen/create', 'Dosen::create');
-
-$routes->post('/dosen/store', 'Dosen::store');
-
-$routes->get('/dosen/edit/(:num)', 'Dosen::edit/$1');
-
-$routes->post('/dosen/update/(:num)', 'Dosen::update/$1');
-
-$routes->post('/dosen/delete/(:num)', 'Dosen::delete/$1');
-
-$routes->get('/mata-kuliah', 'Matakuliah::index');
-
-$routes->get('/mata-kuliah/create', 'Matakuliah::create');
-
-$routes->post('/mata-kuliah/store', 'Matakuliah::store');
-
-$routes->get('/mata-kuliah/edit/(:num)', 'Matakuliah::edit/$1');
-
-$routes->post('/mata-kuliah/update/(:num)', 'Matakuliah::update/$1');
-
-$routes->post('/mata-kuliah/delete/(:num)', 'Matakuliah::delete/$1');
-
 $routes->get('/tentang', 'Home::tentang');
+
+$routes->get('/login', 'Auth::login');
+
+$routes->post('/proses-login', 'Auth::prosesLogin');
+
+$routes->get('/logout', 'Auth::logout');
+
+$routes->group('mahasiswa', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'Mahasiswa::index');
+    $routes->get('create', 'Mahasiswa::create');
+    $routes->post('store', 'Mahasiswa::store');
+    $routes->get('edit/(:num)', 'Mahasiswa::edit/$1');
+    $routes->post('update/(:num)', 'Mahasiswa::update/$1');
+    $routes->post('delete/(:num)', 'Mahasiswa::delete/$1');
+});
+
+$routes->group('dosen', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'Dosen::index');
+    $routes->get('create', 'Dosen::create');
+    $routes->post('store', 'Dosen::store');
+    $routes->get('edit/(:num)', 'Dosen::edit/$1');
+    $routes->post('update/(:num)', 'Dosen::update/$1');
+    $routes->post('delete/(:num)', 'Dosen::delete/$1');
+});
+
+$routes->group('mata-kuliah', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'Matakuliah::index');
+    $routes->get('create', 'Matakuliah::create');
+    $routes->post('store', 'Matakuliah::store');
+    $routes->get('edit/(:num)', 'Matakuliah::edit/$1');
+    $routes->post('update/(:num)', 'Matakuliah::update/$1');
+    $routes->post('delete/(:num)', 'Matakuliah::delete/$1');
+});
